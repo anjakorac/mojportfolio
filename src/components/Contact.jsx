@@ -56,7 +56,7 @@ function Contact() {
                     </p>
 
                     <div className="contact-details">
-                        <p>✉ kontakt@primer.rs</p>
+                        <p>✉ anjako009@gmail.com</p>
                         <p>📍 Srbija</p>
                     </div>
                 </div>
@@ -68,7 +68,7 @@ function Contact() {
                     <input
                         type="hidden"
                         name="access_key"
-                        value=""
+                        value="548f99d8-8e3a-4858-ad0c-64f850003dda"
                     />
 
                     <div className="form-group">

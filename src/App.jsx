@@ -9,21 +9,14 @@ import Footer from "./components/Footer";
 import projects from "./data/projects";
 
 const categories = ["Svi", "HTML/CSS", "JavaScript", "React"];
-const authors = ["Svi", "Član 1", "Član 2", "Član 3"];
 
 function App() {
     const [selectedCategory, setSelectedCategory] = useState("Svi");
-    const [selectedAuthor, setSelectedAuthor] = useState("Svi");
     const [activeProject, setActiveProject] = useState(null);
 
-    const filteredProjects = projects.filter((project) => {
-        const matchesCategory =
-            selectedCategory === "Svi" || project.category === selectedCategory;
-        const matchesAuthor =
-            selectedAuthor === "Svi" || project.author === selectedAuthor;
-
-        return matchesCategory && matchesAuthor;
-    });
+    const filteredProjects = projects.filter((project) =>
+        selectedCategory === "Svi" ? true : project.category === selectedCategory
+    );
 
     return (
         <>
@@ -33,11 +26,8 @@ function App() {
             <Projects
                 projects={filteredProjects}
                 categories={categories}
-                authors={authors}
                 selectedCategory={selectedCategory}
-                selectedAuthor={selectedAuthor}
                 onSelectCategory={setSelectedCategory}
-                onSelectAuthor={setSelectedAuthor}
                 onOpenModal={setActiveProject}
             />
             <Contact />

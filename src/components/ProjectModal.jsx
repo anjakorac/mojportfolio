@@ -1,4 +1,3 @@
-// src/components/ProjectModal.jsx
 function ProjectModal({ project, onClose }) {
     if (!project) return null;
 
@@ -20,7 +19,6 @@ function ProjectModal({ project, onClose }) {
 
                 <div className="modal-body">
                     <div className="project-meta">
-                        <span className="project-author">{project.author}</span>
                         <span className="project-category">{project.category}</span>
                     </div>
 

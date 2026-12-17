@@ -7,7 +7,6 @@ function ProjectCard({ project, onOpenModal }) {
 
             <div className="project-content">
                 <div className="project-meta">
-                    <span className="project-author">{project.author}</span>
                     <span className="project-category">{project.category}</span>
                 </div>
 

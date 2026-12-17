@@ -60,7 +60,6 @@ img {
 }
 
 section {
-    min-height: 100vh;
     scroll-margin-top: 85px;
 }
 
@@ -132,6 +131,7 @@ section {
    HOME (HERO)
 ========================= */
 .home-section {
+    min-height: 100vh;
     padding: 110px 8% 60px;
     display: flex;
     align-items: center;
@@ -243,13 +243,13 @@ section {
 }
 
 /* =========================
-   ABOUT (TIM OD 3 ČLANA)
+   ABOUT (LIČNI PROFIL)
 ========================= */
 .about-section {
-    min-height: auto;
-    padding: 96px 8% 64px;
+    min-height: calc(100vh - 85px);
+    padding: 56px 8% 64px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     background-color: var(--bg-secondary);
     border-top: 1px solid var(--border-subtle);
@@ -258,7 +258,8 @@ section {
 
 .about-container {
     width: 100%;
-    max-width: 1250px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .about-header {
@@ -291,48 +292,65 @@ section {
     line-height: 1.7;
 }
 
-.about-info {
+.about-info,
+.about-info--single {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(190px, 250px));
     gap: 18px;
-    max-width: 780px;
+    justify-content: center;
     margin: 0 auto 30px;
     text-align: center;
 }
 
-.about-info > div {
+.about-info > div,
+.about-info > a,
+.about-stat-link,
+.about-stat-box {
+    display: block;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     padding: 15px 14px;
+    text-align: center;
     transition: var(--transition);
 }
 
-.about-info > div:hover {
+.about-info > div:hover,
+.about-info > a:hover,
+.about-stat-link:hover,
+.about-stat-box:hover {
     border-color: var(--accent);
     transform: translateY(-3px);
 }
 
-.about-info h4 {
+.about-info h4,
+.about-stat-link h4,
+.about-stat-box h4 {
     font-size: 26px;
     font-weight: 800;
     color: var(--accent);
 }
 
-.about-info span {
+.about-info span,
+.about-stat-link span,
+.about-stat-box span {
     display: block;
     margin-top: 4px;
     font-size: 12.5px;
     color: var(--text-muted);
 }
 
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+.team-grid,
+.team-grid--single {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 .team-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -352,6 +370,8 @@ section {
     padding: 26px 24px;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
     flex-grow: 1;
 }
 
@@ -386,11 +406,13 @@ section {
     margin-bottom: 18px;
     flex-grow: 1;
 }
+
 /* =========================
    PROJECTS & FILTERS
 ========================= */
 .projects-section {
-    padding: 120px 8% 80px;
+    min-height: calc(100vh - 85px);
+    padding: 56px 8% 80px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -601,6 +623,7 @@ section {
 .project-tags {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 8px;
     margin-bottom: 18px;
 }
@@ -742,10 +765,12 @@ section {
    CONTACT
 ========================= */
 .contact-section {
+    min-height: calc(100vh - 85px);
     background-color: var(--bg-secondary);
-    padding: 120px 8%;
+    padding: 56px 8% 72px;
     display: flex;
     align-items: center;
+    justify-content: center;
     border-top: 1px solid var(--border-subtle);
 }
 
@@ -919,7 +944,6 @@ section {
    RESPONSIVE BREAKPOINTS
 ========================= */
 @media (max-width: 992px) {
-    .team-grid,
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -942,6 +966,10 @@ section {
 }
 
 @media (max-width: 768px) {
+    section {
+        scroll-margin-top: 70px;
+    }
+
     .navbar {
         padding: 0 5%;
     }
@@ -966,9 +994,12 @@ section {
         padding-right: 5%;
     }
 
-    .about-section {
-        padding-top: 90px;
-        padding-bottom: 50px;
+    .about-section,
+    .projects-section,
+    .contact-section {
+        min-height: auto;
+        padding-top: 36px;
+        padding-bottom: 56px;
     }
 
     .home-content h1 {
@@ -979,16 +1010,25 @@ section {
         font-size: 21px;
     }
 
-    .about-info {
-        grid-template-columns: repeat(3, 1fr);
+    .about-info,
+    .about-info--single {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
         gap: 12px;
+        max-width: 520px;
+    }
+
+    .team-card {
+        max-width: 100%;
     }
 }
 
 @media (max-width: 600px) {
-    .team-grid,
-    .projects-grid,
-    .about-info {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-info,
+    .about-info--single {
         grid-template-columns: 1fr;
     }
 
@@ -1016,10 +1056,6 @@ section {
 }
 
 @media (max-width: 500px) {
-    .contact-section {
-        padding: 95px 5%;
-    }
-
     .contact-info h2 {
         font-size: 36px;
     }
@@ -1041,10 +1077,6 @@ section {
 @media (max-width: 480px) {
     .navbar {
         height: 70px;
-    }
-
-    section {
-        scroll-margin-top: 70px;
     }
 
     .navbar-logo {
